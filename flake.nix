@@ -1,9 +1,9 @@
 {
   description = "Self-hosted adventures, experiments, fun.";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     unstable-nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    copyparty.url = "github:9001/copyparty";
+    copyparty.url = "github:9001/copyparty/v1.20.29";
     flake-registry = {
       url = "github:nixos/flake-registry";
       flake = false;
@@ -14,11 +14,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
-      url = "github:nix-community/disko?ref=v1.11.0";
+      url = "github:nix-community/disko?ref=v1.13.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-anywhere = {
-      url = "github:nix-community/nixos-anywhere";
+      url = "github:nix-community/nixos-anywhere/1.14.0";
       inputs = {
         nixpkgs.follows = "unstable-nixpkgs";
         nixos-stable.follows = "nixpkgs";

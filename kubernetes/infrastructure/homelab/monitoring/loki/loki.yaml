@@ -11,8 +11,8 @@ spec:
       reconcileStrategy: ChartVersion
       sourceRef:
         kind: HelmRepository
-        name: grafana
-      version: 6.44.x
+        name: grafana-community
+      version: 22.1.1
   dependsOn:
   - name: kube-prometheus-stack
     namespace: monitoring
@@ -27,7 +27,7 @@ spec:
     # Ref:
     # - https://grafana.com/docs/loki/latest/setup/install/helm/install-monolithic/#single-replica
     # - https://stackoverflow.com/a/74014831
-    deploymentMode: SingleBinary
+    deploymentMode: Monolithic
     loki:
       auth_enabled: false
       limits_config:
@@ -110,8 +110,6 @@ spec:
     compactor:
       replicas: 0
     indexGateway:
-      replicas: 0
-    bloomCompactor:
       replicas: 0
     bloomGateway:
       replicas: 0

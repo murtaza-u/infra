@@ -22,8 +22,11 @@ metadata:
   name: kyverno-policies
   namespace: kyverno
 spec:
-  dependsOn:
-  - name: kyverno-controllers
+  # Allow policy migrations even when a legacy policy blocks the controller upgrade.
+  healthCheckExprs:
+  - apiVersion: policies.kyverno.io/v1
+    kind: MutatingPolicy
+    current: has(status.conditionStatus) && status.conditionStatus.ready
   interval: 1m
   path: ./kubernetes/infrastructure/homelab/kyverno/policies
   prune: true

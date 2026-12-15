@@ -8,4 +8,4 @@ spec:
   interval: 5m
   url: "oci://8gears.container-registry.com/library/n8n"
   ref:
-    semver: "2.0.x"
+    semver: "2.1.1"

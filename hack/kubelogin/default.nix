@@ -4,14 +4,14 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "int128";
     repo = "kubelogin";
-    rev = "v1.34.2";
-    sha256 = "sha256-zdUtLjILildwSOA5CV1SNzVtMj+Tz1KkHB2MH1SZ8wk=";
+    rev = "v1.36.5";
+    sha256 = "sha256-51OQgZcwF7urlKS2RMihTlSSUGgrGxSIcBTF/esZTEo=";
   };
 
   patchedSrc = pkgs.stdenv.mkDerivation {
     name = "kubelogin-patched";
     inherit src;
-    patches = [ ./override-oidc-issuer-flag-v1.34.2.patch ];
+    patches = [ ./override-oidc-issuer-flag-v1.36.5.patch ];
     phases = [ "unpackPhase" "patchPhase" "installPhase" ];
     installPhase = ''
       mkdir -p $out
@@ -21,9 +21,9 @@ let
 in
 pkgs.buildGoModule {
   pname = "kubelogin";
-  version = "v1.34.2-override-oidc-issuer-flag";
+  version = "v1.36.5-override-oidc-issuer-flag";
   src = patchedSrc;
-  vendorHash = "sha256-5NiGgZLSf/STr888JPsZZqaqXUI+g+26OEKRXp7xS4E=";
+  vendorHash = "sha256-gXQ63DExnVwcQDaC3jZOHasmbkD8Vkb6w4hW7zQMU+Q=";
   subPackages = [ "." ];
   doCheck = true;
   postInstall = ''

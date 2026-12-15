@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: miniflux
-        image: miniflux/miniflux:latest
+        image: miniflux/miniflux:2.3.6
         imagePullPolicy: Always
         ports:
         - containerPort: 8080

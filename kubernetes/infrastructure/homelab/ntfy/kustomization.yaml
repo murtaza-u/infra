@@ -14,7 +14,7 @@ configMapGenerator:
 namespace: ntfy
 images:
 - name: binwiederhier/ntfy
-  newTag: v2.14
+  newTag: v2.38.4
 patches:
 - target:
     group: apps

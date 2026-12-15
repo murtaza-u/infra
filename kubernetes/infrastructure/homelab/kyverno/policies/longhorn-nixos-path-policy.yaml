@@ -1,35 +1,34 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: longhorn-add-nixos-path
   annotations:
-    policies.kyverno.io/title: Add Environment Variables from ConfigMap
+    policies.kyverno.io/title: Add the NixOS host PATH to Longhorn pods
     policies.kyverno.io/subject: Pod
-    policies.kyverno.io/category: Other
-    policies.kyverno.io/description: >-
-      Longhorn invokes executables on the host system, and needs to be aware
-      of the host systems PATH. This modifies all deployments such that the
-      PATH is explicitly set to support NixOS based systems.
 spec:
-  rules:
-  - name: add-env-vars
-    match:
-      resources:
-        kinds:
-        - Pod
-        namespaces:
-        - longhorn-system
-    mutate:
-      patchStrategicMerge:
-        spec:
-          initContainers:
-          - (name): "*"
-            envFrom:
-            - configMapRef:
-                name: longhorn-nixos-path
-          containers:
-          - (name): "*"
-            envFrom:
-            - configMapRef:
-                name: longhorn-nixos-path
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: longhorn-system
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE"]
+      resources: ["pods"]
+  variables:
+  - name: pathSource
+    expression: '{"configMapRef": {"name": "longhorn-nixos-path"}}'
+  mutations:
+  - patchType: JSONPatch
+    jsonPatch:
+      expression: >-
+        ["containers", "initContainers"].map(field,
+          object.spec[?field].orValue([]).transformList(i, c,
+            !c.?envFrom.orValue([]).exists(src, src.?configMapRef.name.orValue("") == "longhorn-nixos-path"),
+            JSONPatch{
+              op: "add",
+              path: "/spec/" + field + "/" + string(i) + "/envFrom",
+              value: c.?envFrom.orValue([]) + [variables.pathSource]
+            }
+          )
+        ).flatten()

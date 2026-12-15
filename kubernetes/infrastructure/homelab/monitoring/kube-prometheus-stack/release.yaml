@@ -12,7 +12,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: prometheus-community
-      version: 78.x.x
+      version: 96.2.2
   install:
     crds: Create
     createNamespace: true
