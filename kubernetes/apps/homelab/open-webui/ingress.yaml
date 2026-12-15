@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: open-webui
+spec:
+  ingressClassName: tailscale
+  tls:
+  - hosts:
+    - openwebui.tadpole-stonecat.ts.net
+  rules:
+  - host: openwebui.tadpole-stonecat.ts.net
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: open-webui
+            port:
+              number: 80
