@@ -34,7 +34,7 @@ spec:
         - name: ENABLE_OLLAMA_API
           value: "false"
         - name: ENABLE_OPENAI_API
-          value: "false"
+          value: "true"
         - name: RAG_EMBEDDING_MODEL_AUTO_UPDATE
           value: "false"
         - name: WHISPER_MODEL_AUTO_UPDATE
