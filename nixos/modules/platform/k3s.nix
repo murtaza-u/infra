@@ -173,6 +173,10 @@ in
       enable = true;
       name = "${config.networking.hostName}-initiatorhost";
     };
+    systemd.services.k3s = lib.mkIf config.platform.tailscale.enable {
+      requires = [ "tailscale-online.target" ];
+      after = [ "tailscale-online.target" ];
+    };
     services.k3s = {
       enable = true;
       package = config.platform.k3s.package;
@@ -183,6 +187,7 @@ in
         shutdownGracePeriodCriticalPods = "1m";
       };
       role = config.platform.k3s.role;
+      disable = lib.optionals isServer [ "local-storage" "gateway-api-crd" ];
       serverAddr = lib.mkIf (!config.platform.k3s.isBootstrapNode) "https://k3s.murtazau.xyz:6443";
       extraFlags = [
         "--kube-proxy-arg metrics-bind-address=0.0.0.0"
@@ -191,7 +196,6 @@ in
       ] ++ lib.optionals hasNodeInternalDNS [
         "--node-internal-dns ${config.platform.k3s.nodeInternalDNS}"
       ] ++ lib.optionals isServer [
-        "--disable local-storage"
         "--secrets-encryption"
         "--tls-san k3s.murtazau.xyz"
         "--kube-apiserver-arg anonymous-auth=false"
